@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Random Number Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #020617;
+      padding: 24px 28px;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      margin-bottom: 12px;
+    }
+
+    input {
+      width: 80px;
+      padding: 6px;
+      margin: 6px;
+      border-radius: 6px;
+      border: none;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .result {
+      font-size: 2rem;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎲 Random Number</h1>
+
+    <div>
+      <input id="min" type="number" placeholder="Min" value="1" />
+      <input id="max" type="number" placeholder="Max" value="100" />
+    </div>
+
+    <button onclick="generateNumber()">Generate</button>
+
+    <div class="result" id="result">—</div>
+  </div>
+
+  <script>
+    function generateNumber() {
+      const min = parseInt(document.getElementById("min").value);
+      const max = parseInt(document.getElementById("max").value);
+
+      if (isNaN(min) || isNaN(max) || min > max) {
+        alert("Please enter a valid min and max number!");
+        return;
+      }
+
+      const randomNumber =
+        Math.floor(Math.random() * (max - min + 1)) + min;
+
+      document.getElementById("result").textContent = randomNumber;
+    }
+  </script>
+</body>
+</html>
